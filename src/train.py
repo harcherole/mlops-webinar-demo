@@ -13,7 +13,7 @@ OUT_DIR.mkdir(exist_ok=True)
 DATA_DIR.mkdir(exist_ok=True)
 
 
-def main(n_estimators: int = 100, max_depth: int = 6) -> dict:
+def main(n_estimators: int = 200, max_depth: int = 6) -> dict:
     # Chargement du jeu de donnÃ©es intÃ©grÃ© Ã  scikit-learn
     dataset = load_diabetes(as_frame=True)
     df = dataset.frame
