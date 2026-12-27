@@ -1,0 +1,59 @@
+{
+  "alpha": 0.05,
+  "drift_detected": true,
+  "drifted_features": [
+    "bmi"
+  ],
+  "details": {
+    "age": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "sex": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "bmi": {
+      "ks_stat": 0.4561,
+      "p_value": 0.0,
+      "drift": true
+    },
+    "bp": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "s1": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "s2": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "s3": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "s4": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "s5": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    },
+    "s6": {
+      "ks_stat": 0.0,
+      "p_value": 1.0,
+      "drift": false
+    }
+  }
+}
