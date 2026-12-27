@@ -60,3 +60,4 @@ def detect_drift(alpha: float = 0.05) -> dict:
 
 if __name__ == "__main__":
     detect_drift()
+    

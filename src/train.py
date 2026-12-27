@@ -65,3 +65,4 @@ def main(n_estimators: int = 100, max_depth: int = 6) -> dict:
 
 if __name__ == "__main__":
     main()
+    
