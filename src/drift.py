@@ -21,7 +21,7 @@ def detect_drift(alpha: float = 0.05) -> dict:
 
     ref = pd.read_csv(ref_path)
 
-    # Si current.csv n'existe pas encore, on simule une dérive sur 'bmi' pour la démo
+    # Si current.csv n'existe pas encore, on simule une dÃ©rive sur 'bmi' pour la dÃ©mo
     if cur_path.exists():
         cur = pd.read_csv(cur_path)
     else:
@@ -60,4 +60,3 @@ def detect_drift(alpha: float = 0.05) -> dict:
 
 if __name__ == "__main__":
     detect_drift()
-    

@@ -14,7 +14,7 @@ DATA_DIR.mkdir(exist_ok=True)
 
 
 def main(n_estimators: int = 100, max_depth: int = 6) -> dict:
-    # Chargement du jeu de données intégré à scikit-learn
+    # Chargement du jeu de donnÃ©es intÃ©grÃ© Ã  scikit-learn
     dataset = load_diabetes(as_frame=True)
     df = dataset.frame
     X = df.drop(columns=["target"])
@@ -27,12 +27,12 @@ def main(n_estimators: int = 100, max_depth: int = 6) -> dict:
         X, y, test_size=0.2, random_state=42
     )
 
-    # Sauvegarde du jeu de référence pour la détection de data drift
+    # Sauvegarde du jeu de rÃ©fÃ©rence pour la dÃ©tection de data drift
     ref_path = DATA_DIR / "reference.csv"
     if not ref_path.exists():
         X_train.to_csv(ref_path, index=False)
 
-    # Entraînement du modèle
+    # EntraÃ®nement du modÃ¨le
     model = RandomForestRegressor(
         n_estimators=n_estimators,
         max_depth=max_depth,
@@ -40,7 +40,7 @@ def main(n_estimators: int = 100, max_depth: int = 6) -> dict:
     )
     model.fit(X_train, y_train)
 
-    # Évaluation
+    # Ã‰valuation
     preds = model.predict(X_test)
     mae = float(mean_absolute_error(y_test, preds))
     r2 = float(r2_score(y_test, preds))
@@ -58,11 +58,10 @@ def main(n_estimators: int = 100, max_depth: int = 6) -> dict:
         json.dumps(metrics, indent=2), encoding="utf-8"
     )
 
-    print("Entraînement terminé avec succès :")
+    print("EntraÃ®nement terminÃ© avec succÃ¨s :")
     print(json.dumps(metrics, indent=2))
     return metrics
 
 
 if __name__ == "__main__":
     main()
-    
