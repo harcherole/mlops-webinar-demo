@@ -16,17 +16,17 @@ def detect_drift(alpha: float = 0.05) -> dict:
 
     if not ref_path.exists():
         raise FileNotFoundError(
-            "data/reference.csv est introuvable. Lance d'abord 'python src/train.py'."
+            "data/reference.csv introuvable. Lance d'abord 'python src/train.py'."
         )
 
     ref = pd.read_csv(ref_path)
 
-    # Si current.csv n'existe pas encore, on simule une dÃ©rive sur 'bmi' pour la dÃ©mo
     if cur_path.exists():
         cur = pd.read_csv(cur_path)
     else:
         cur = ref.copy()
-        cur["bmi"] = cur["bmi"] + 0.05
+        cur["MedInc"] = cur["MedInc"] * 1.25
+        cur["HouseAge"] = (cur["HouseAge"] + 6).clip(upper=52)
         cur.to_csv(cur_path, index=False)
 
     details = {}
@@ -50,10 +50,9 @@ def detect_drift(alpha: float = 0.05) -> dict:
         "details": details,
     }
 
-    report_path = OUT_DIR / "drift_report.json"
-    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-
-    print("Rapport de Data Drift :")
+    (OUT_DIR / "drift_report.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8"
+    )
     print(json.dumps(report, indent=2))
     return report
 
